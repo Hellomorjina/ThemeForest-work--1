@@ -1,938 +1,1035 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Alex Morgan - Freelance Designer & Developer</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        :root {
-            --primary: #1a1a2e;
-            --secondary: #0f3460;
-            --accent: #00d4ff;
-            --accent-warm: #ff6b6b;
-            --neutral-light: #f5f7fa;
-            --neutral-mid: #999;
-            --neutral-dark: #333;
-            --white: #ffffff;
-            --text-primary: #1a1a2e;
-            --text-secondary: #555;
-            --radius: 8px;
-        }
+      :root {
+        --primary: #1a1a2e;
+        --secondary: #0f3460;
+        --accent: #00d4ff;
+        --accent-warm: #ff6b6b;
+        --neutral-light: #f5f7fa;
+        --neutral-mid: #999;
+        --neutral-dark: #333;
+        --white: #ffffff;
+        --text-primary: #1a1a2e;
+        --text-secondary: #555;
+        --radius: 8px;
+      }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background-color: var(--primary);
-            color: var(--text-secondary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--primary);
+        color: var(--text-secondary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
 
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem 5%;
-            background: var(--primary);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
-        }
+      /* Navigation */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem 5%;
+        background: var(--primary);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+      }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--white);
-            letter-spacing: -1px;
-        }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--white);
+        letter-spacing: -1px;
+      }
 
+      .nav-links {
+        display: flex;
+        gap: 3rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--neutral-light);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .theme-toggle {
+        background: none;
+        border: 2px solid var(--accent);
+        color: var(--accent);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--accent);
+        color: var(--primary);
+      }
+
+      /* Hero Section */
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6rem 5%;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        min-height: 90vh;
+        gap: 4rem;
+      }
+
+      .hero-content {
+        flex: 1;
+        animation: fadeInLeft 0.8s ease;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        color: var(--white);
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+      }
+
+      .hero-description {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2rem;
+        max-width: 500px;
+        line-height: 1.8;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--primary);
+        padding: 1rem 2.5rem;
+        border-radius: var(--radius);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .cta-button:hover {
+        background: var(--accent-warm);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      }
+
+      .hero-image {
+        flex: 1;
+        animation: fadeInRight 0.8s ease;
+      }
+
+      .hero-image img {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+      }
+
+      /* Section Styling */
+      section {
+        padding: 5rem 5%;
+      }
+
+      .section-header {
+        max-width: 600px;
+        margin-bottom: 3rem;
+      }
+
+      .section-subtitle {
+        color: var(--accent);
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        color: var(--white);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+
+      .section-description {
+        color: var(--neutral-light);
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      /* About Section */
+      .about {
+        background: var(--primary);
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-text h3 {
+        color: var(--white);
+        font-size: 1.8rem;
+        margin: 2rem 0 1rem;
+      }
+
+      .about-text p {
+        color: var(--neutral-light);
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+      }
+
+      .skills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .skill-item {
+        background: var(--secondary);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .skill-item:hover {
+        border-color: var(--accent);
+        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+      }
+
+      .skill-item h4 {
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+
+      /* Portfolio Section */
+      .portfolio {
+        background: var(--neutral-light);
+      }
+
+      .portfolio .section-title,
+      .portfolio .section-description {
+        color: var(--primary);
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .portfolio-item {
+        background: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .portfolio-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      }
+
+      .portfolio-image {
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+      }
+
+      .portfolio-item:nth-child(2) .portfolio-image {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      .portfolio-item:nth-child(3) .portfolio-image {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+
+      .portfolio-info {
+        padding: 2rem;
+      }
+
+      .portfolio-info h3 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+      }
+
+      .portfolio-info p {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .portfolio-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tag {
+        background: var(--secondary);
+        color: var(--accent);
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+      }
+
+      /* Services Section */
+      .services {
+        background: var(--primary);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .service-card {
+        background: var(--secondary);
+        padding: 2.5rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .service-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        transform: translateY(-5px);
+      }
+
+      .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .service-card h3 {
+        color: var(--white);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+      }
+
+      .service-card p {
+        color: var(--neutral-light);
+        line-height: 1.8;
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        background: var(--neutral-light);
+      }
+
+      .testimonials .section-title,
+      .testimonials .section-description {
+        color: var(--primary);
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .testimonial-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: var(--radius);
+        border-left: 4px solid var(--accent);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .testimonial-card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .stars {
+        color: #ffc107;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+      }
+
+      .testimonial-text {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+        font-style: italic;
+      }
+
+      .testimonial-author {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: var(--primary);
+        text-align: center;
+      }
+
+      .contact .section-title,
+      .contact .section-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .contact-form {
+        max-width: 600px;
+        margin: 3rem auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .form-group {
+        text-align: left;
+      }
+
+      .form-group label {
+        display: block;
+        color: var(--neutral-light);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        background: var(--secondary);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: var(--radius);
+        color: var(--white);
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .submit-button {
+        background: var(--accent);
+        color: var(--primary);
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        align-self: flex-start;
+      }
+
+      .submit-button:hover {
+        background: var(--accent-warm);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--secondary);
+        color: var(--neutral-light);
+        padding: 3rem 5%;
+        border-top: 1px solid rgba(0, 212, 255, 0.1);
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h4 {
+        color: var(--white);
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-section a {
+        color: var(--neutral-light);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-section a:hover {
+        color: var(--accent);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-links a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background: var(--accent);
+        color: var(--primary);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(0, 212, 255, 0.1);
+        font-size: 0.9rem;
+        color: var(--neutral-mid);
+      }
+
+      /* Animations */
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
         .nav-links {
-            display: flex;
-            gap: 3rem;
-            list-style: none;
+          gap: 1.5rem;
+          font-size: 0.9rem;
         }
 
-        .nav-links a {
-            color: var(--neutral-light);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .theme-toggle {
-            background: none;
-            border: 2px solid var(--accent);
-            color: var(--accent);
-            padding: 0.5rem 1rem;
-            border-radius: var(--radius);
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .theme-toggle:hover {
-            background: var(--accent);
-            color: var(--primary);
-        }
-
-        /* Hero Section */
         .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 6rem 5%;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            min-height: 90vh;
-            gap: 4rem;
-        }
-
-        .hero-content {
-            flex: 1;
-            animation: fadeInLeft 0.8s ease;
+          flex-direction: column;
+          padding: 3rem 5%;
         }
 
         .hero-content h1 {
-            font-size: 3.5rem;
-            color: var(--white);
-            margin-bottom: 1rem;
-            line-height: 1.1;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-            font-weight: 500;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 2rem;
-            max-width: 500px;
-            line-height: 1.8;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: var(--accent);
-            color: var(--primary);
-            padding: 1rem 2.5rem;
-            border-radius: var(--radius);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .cta-button:hover {
-            background: var(--accent-warm);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
-        }
-
-        .hero-image {
-            flex: 1;
-            animation: fadeInRight 0.8s ease;
-        }
-
-        .hero-image img {
-            width: 100%;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
-        }
-
-        /* Section Styling */
-        section {
-            padding: 5rem 5%;
-        }
-
-        .section-header {
-            max-width: 600px;
-            margin-bottom: 3rem;
-        }
-
-        .section-subtitle {
-            color: var(--accent);
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            color: var(--white);
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .section-description {
-            color: var(--neutral-light);
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-        /* About Section */
-        .about {
-            background: var(--primary);
+          font-size: 2.5rem;
         }
 
         .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
+          grid-template-columns: 1fr;
         }
 
-        .about-text h3 {
-            color: var(--white);
-            font-size: 1.8rem;
-            margin: 2rem 0 1rem;
+        .section-title {
+          font-size: 2rem;
         }
 
-        .about-text p {
-            color: var(--neutral-light);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
+        .footer-content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        nav {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 1.5rem 5%;
+        }
+
+        .nav-links {
+          gap: 1rem;
+        }
+
+        .hero-content h1 {
+          font-size: 2rem;
         }
 
         .skills {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 2rem;
+          grid-template-columns: 1fr;
         }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">Alex</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle">Light Mode</button>
+    </nav>
 
-        .skill-item {
-            background: var(--secondary);
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            transition: all 0.3s ease;
-        }
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Hi, I'm Alex Morgan</h1>
+        <p class="hero-subtitle">Designer & Developer</p>
+        <p class="hero-description">
+          I create beautiful, pixel-perfect digital experiences that blend
+          thoughtful design with robust engineering. Let's build something
+          extraordinary together.
+        </p>
+        <a href="#contact" class="cta-button">Get In Touch</a>
+      </div>
+      <div class="hero-image">
+        <svg
+          viewBox="0 0 400 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="400" height="400" fill="url(#gradient)" />
+          <circle cx="200" cy="200" r="150" fill="#00d4ff" opacity="0.1" />
+          <circle cx="200" cy="200" r="100" fill="#00d4ff" opacity="0.15" />
+          <rect
+            x="100"
+            y="100"
+            width="200"
+            height="200"
+            fill="none"
+            stroke="#00d4ff"
+            stroke-width="2"
+            opacity="0.3"
+          />
+          <defs>
+            <linearGradient id="gradient" x1="0" y1="0" x2="400" y2="400">
+              <stop offset="0%" stop-color="#1a1a2e" />
+              <stop offset="100%" stop-color="#0f3460" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </section>
 
-        .skill-item:hover {
-            border-color: var(--accent);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
-        }
-
-        .skill-item h4 {
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        /* Portfolio Section */
-        .portfolio {
-            background: var(--neutral-light);
-        }
-
-        .portfolio .section-title,
-        .portfolio .section-description {
-            color: var(--primary);
-        }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .portfolio-item {
-            background: var(--white);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .portfolio-item:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-        }
-
-        .portfolio-image {
-            width: 100%;
-            height: 250px;
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="section-header">
+        <p class="section-subtitle">Who I Am</p>
+        <h2 class="section-title">About Me</h2>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            With 5+ years of experience in digital design and development, I've
+            had the privilege of working with startups and established brands to
+            create experiences that delight and convert.
+          </p>
+          <h3>My Approach</h3>
+          <p>
+            I believe in the power of simplicity and clarity. Every pixel serves
+            a purpose, and every interaction is intentional.
+          </p>
+          <div class="skills">
+            <div class="skill-item">
+              <h4>🎨 Design</h4>
+              <p>UI/UX, Web Design, Branding</p>
+            </div>
+            <div class="skill-item">
+              <h4>💻 Development</h4>
+              <p>Frontend, React, JavaScript</p>
+            </div>
+            <div class="skill-item">
+              <h4>📱 Mobile</h4>
+              <p>Responsive Design, iOS, Android</p>
+            </div>
+            <div class="skill-item">
+              <h4>📊 Strategy</h4>
+              <p>User Research, Analysis, UX</p>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            height: 500px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-size: 2rem;
-        }
-
-        .portfolio-item:nth-child(2) .portfolio-image {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-
-        .portfolio-item:nth-child(3) .portfolio-image {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
-        .portfolio-info {
-            padding: 2rem;
-        }
-
-        .portfolio-info h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-size: 1.3rem;
-        }
-
-        .portfolio-info p {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .portfolio-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tag {
-            background: var(--secondary);
-            color: var(--accent);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-
-        /* Services Section */
-        .services {
-            background: var(--primary);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .service-card {
-            background: var(--secondary);
-            padding: 2.5rem;
-            border-radius: var(--radius);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .service-card:hover {
-            border-color: var(--accent);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
-            transform: translateY(-5px);
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .service-card h3 {
-            color: var(--white);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .service-card p {
-            color: var(--neutral-light);
-            line-height: 1.8;
-        }
-
-        /* Testimonials Section */
-        .testimonials {
-            background: var(--neutral-light);
-        }
-
-        .testimonials .section-title,
-        .testimonials .section-description {
-            color: var(--primary);
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .testimonial-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: var(--radius);
-            border-left: 4px solid var(--accent);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
-        }
-
-        .testimonial-card:hover {
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-        }
-
-        .stars {
-            color: #ffc107;
-            margin-bottom: 1rem;
-            font-size: 1rem;
-        }
-
-        .testimonial-text {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-            font-style: italic;
-        }
-
-        .testimonial-author {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: var(--primary);
-            text-align: center;
-        }
-
-        .contact .section-title,
-        .contact .section-description {
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .contact-form {
-            max-width: 600px;
-            margin: 3rem auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .form-group {
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            color: var(--neutral-light);
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            background: var(--secondary);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: var(--radius);
-            color: var(--white);
-            font-size: 1rem;
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .submit-button {
-            background: var(--accent);
-            color: var(--primary);
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: var(--radius);
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            align-self: flex-start;
-        }
-
-        .submit-button:hover {
-            background: var(--accent-warm);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--secondary);
-            color: var(--neutral-light);
-            padding: 3rem 5%;
-            border-top: 1px solid rgba(0, 212, 255, 0.1);
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h4 {
-            color: var(--white);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section a {
-            color: var(--neutral-light);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: var(--accent);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background: var(--primary);
-            border: 2px solid var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background: var(--accent);
-            color: var(--primary);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(0, 212, 255, 0.1);
-            font-size: 0.9rem;
-            color: var(--neutral-mid);
-        }
-
-        /* Animations */
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                gap: 1.5rem;
-                font-size: 0.9rem;
-            }
-
-            .hero {
-                flex-direction: column;
-                padding: 3rem 5%;
-            }
-
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav {
-                flex-direction: column;
-                gap: 1rem;
-                padding: 1.5rem 5%;
-            }
-
-            .nav-links {
-                gap: 1rem;
-            }
-
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-
-            .skills {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">Portfolio</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#portfolio">Work</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="theme-toggle">Light Mode</button>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Hi, I'm Alex Morgan</h1>
-            <p class="hero-subtitle">Designer & Developer</p>
-            <p class="hero-description">I create beautiful, pixel-perfect digital experiences that blend thoughtful design with robust engineering. Let's build something extraordinary together.</p>
-            <a href="#contact" class="cta-button">Get In Touch</a>
+          "
+        >
+          📈
         </div>
-        <div class="hero-image">
-            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="400" fill="url(#gradient)"/>
-                <circle cx="200" cy="200" r="150" fill="#00d4ff" opacity="0.1"/>
-                <circle cx="200" cy="200" r="100" fill="#00d4ff" opacity="0.15"/>
-                <rect x="100" y="100" width="200" height="200" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.3"/>
-                <defs>
-                    <linearGradient id="gradient" x1="0" y1="0" x2="400" y2="400">
-                        <stop offset="0%" stop-color="#1a1a2e"/>
-                        <stop offset="100%" stop-color="#0f3460"/>
-                    </linearGradient>
-                </defs>
-            </svg>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="section-header">
-            <p class="section-subtitle">Who I Am</p>
-            <h2 class="section-title">About Me</h2>
-        </div>
-        <div class="about-content">
-            <div class="about-text">
-                <p>With 5+ years of experience in digital design and development, I've had the privilege of working with startups and established brands to create experiences that delight and convert.</p>
-                <h3>My Approach</h3>
-                <p>I believe in the power of simplicity and clarity. Every pixel serves a purpose, and every interaction is intentional.</p>
-                <div class="skills">
-                    <div class="skill-item">
-                        <h4>🎨 Design</h4>
-                        <p>UI/UX, Web Design, Branding</p>
-                    </div>
-                    <div class="skill-item">
-                        <h4>💻 Development</h4>
-                        <p>Frontend, React, JavaScript</p>
-                    </div>
-                    <div class="skill-item">
-                        <h4>📱 Mobile</h4>
-                        <p>Responsive Design, iOS, Android</p>
-                    </div>
-                    <div class="skill-item">
-                        <h4>📊 Strategy</h4>
-                        <p>User Research, Analysis, UX</p>
-                    </div>
-                </div>
-            </div>
-            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; height: 500px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
-                📈
-            </div>
-        </div>
+      </div>
     </section>
 
     <!-- Services Section -->
     <section class="services" id="services">
-        <div class="section-header">
-            <p class="section-subtitle">What I Offer</p>
-            <h2 class="section-title">Services</h2>
-            <p class="section-description">Comprehensive solutions tailored to your needs</p>
+      <div class="section-header">
+        <p class="section-subtitle">What I Offer</p>
+        <h2 class="section-title">Services</h2>
+        <p class="section-description">
+          Comprehensive solutions tailored to your needs
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Web Design</h3>
+          <p>
+            Modern, responsive website design that captures your brand's essence
+            and engages your audience.
+          </p>
         </div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">🎨</div>
-                <h3>Web Design</h3>
-                <p>Modern, responsive website design that captures your brand's essence and engages your audience.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">💻</div>
-                <h3>Web Development</h3>
-                <p>Clean, efficient code and robust functionality bringing your designs to life with performance.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📱</div>
-                <h3>App Design</h3>
-                <p>Intuitive mobile app interfaces designed for seamless user experience across all devices.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🔧</div>
-                <h3>Consulting</h3>
-                <p>Expert guidance on design strategy, user experience, and technical implementation decisions.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📊</div>
-                <h3>Analytics</h3>
-                <p>Data-driven insights to optimize your digital presence and improve user engagement metrics.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🚀</div>
-                <h3>Launch Support</h3>
-                <p>Complete support from concept to launch, ensuring your project meets all requirements and goals.</p>
-            </div>
+        <div class="service-card">
+          <div class="service-icon">💻</div>
+          <h3>Web Development</h3>
+          <p>
+            Clean, efficient code and robust functionality bringing your designs
+            to life with performance.
+          </p>
         </div>
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>App Design</h3>
+          <p>
+            Intuitive mobile app interfaces designed for seamless user
+            experience across all devices.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <h3>Consulting</h3>
+          <p>
+            Expert guidance on design strategy, user experience, and technical
+            implementation decisions.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Analytics</h3>
+          <p>
+            Data-driven insights to optimize your digital presence and improve
+            user engagement metrics.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚀</div>
+          <h3>Launch Support</h3>
+          <p>
+            Complete support from concept to launch, ensuring your project meets
+            all requirements and goals.
+          </p>
+        </div>
+      </div>
     </section>
 
     <!-- Portfolio Section -->
     <section class="portfolio" id="portfolio">
-        <div class="section-header">
-            <p class="section-subtitle">Recent Work</p>
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-description">A selection of projects that showcase my skills and passion for creating exceptional digital experiences.</p>
+      <div class="section-header">
+        <p class="section-subtitle">Recent Work</p>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-description">
+          A selection of projects that showcase my skills and passion for
+          creating exceptional digital experiences.
+        </p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <div class="portfolio-image">💼</div>
+          <div class="portfolio-info">
+            <h3>Corporate Redesign</h3>
+            <p>
+              Complete website redesign for a Fortune 500 company, increasing
+              conversions by 40%.
+            </p>
+            <div class="portfolio-tags">
+              <span class="tag">Design</span>
+              <span class="tag">Development</span>
+              <span class="tag">UX</span>
+            </div>
+          </div>
         </div>
-        <div class="portfolio-grid">
-            <div class="portfolio-item">
-                <div class="portfolio-image">💼</div>
-                <div class="portfolio-info">
-                    <h3>Corporate Redesign</h3>
-                    <p>Complete website redesign for a Fortune 500 company, increasing conversions by 40%.</p>
-                    <div class="portfolio-tags">
-                        <span class="tag">Design</span>
-                        <span class="tag">Development</span>
-                        <span class="tag">UX</span>
-                    </div>
-                </div>
+        <div class="portfolio-item">
+          <div class="portfolio-image">🛍️</div>
+          <div class="portfolio-info">
+            <h3>E-Commerce Platform</h3>
+            <p>
+              Full-stack e-commerce solution with advanced filtering and
+              checkout optimization.
+            </p>
+            <div class="portfolio-tags">
+              <span class="tag">React</span>
+              <span class="tag">E-Commerce</span>
+              <span class="tag">Mobile</span>
             </div>
-            <div class="portfolio-item">
-                <div class="portfolio-image">🛍️</div>
-                <div class="portfolio-info">
-                    <h3>E-Commerce Platform</h3>
-                    <p>Full-stack e-commerce solution with advanced filtering and checkout optimization.</p>
-                    <div class="portfolio-tags">
-                        <span class="tag">React</span>
-                        <span class="tag">E-Commerce</span>
-                        <span class="tag">Mobile</span>
-                    </div>
-                </div>
-            </div>
-            <div class="portfolio-item">
-                <div class="portfolio-image">📱</div>
-                <div class="portfolio-info">
-                    <h3>Mobile App Design</h3>
-                    <p>iOS and Android app design for a fitness tracking startup with 100K+ downloads.</p>
-                    <div class="portfolio-tags">
-                        <span class="tag">Mobile</span>
-                        <span class="tag">App</span>
-                        <span class="tag">UI/UX</span>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+        <div class="portfolio-item">
+          <div class="portfolio-image">📱</div>
+          <div class="portfolio-info">
+            <h3>Mobile App Design</h3>
+            <p>
+              iOS and Android app design for a fitness tracking startup with
+              100K+ downloads.
+            </p>
+            <div class="portfolio-tags">
+              <span class="tag">Mobile</span>
+              <span class="tag">App</span>
+              <span class="tag">UI/UX</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Testimonials Section -->
     <section class="testimonials">
-        <div class="section-header">
-            <p class="section-subtitle">Client Feedback</p>
-            <h2 class="section-title">What Clients Say</h2>
+      <div class="section-header">
+        <p class="section-subtitle">Client Feedback</p>
+        <h2 class="section-title">What Clients Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Alex exceeded all our expectations. The design is stunning, and the
+            development was flawless. A true professional."
+          </p>
+          <p class="testimonial-author">— Sarah Johnson, CEO at TechCorp</p>
         </div>
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Alex exceeded all our expectations. The design is stunning, and the development was flawless. A true professional."</p>
-                <p class="testimonial-author">— Sarah Johnson, CEO at TechCorp</p>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Working with Alex was a game-changer for our business. Our new website increased sales by 35% in just three months."</p>
-                <p class="testimonial-author">— Marcus Rodriguez, Founder at StartupHub</p>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Exceptional attention to detail and communication throughout the entire process. Highly recommended!"</p>
-                <p class="testimonial-author">— Emily Chen, Product Manager</p>
-            </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Working with Alex was a game-changer for our business. Our new
+            website increased sales by 35% in just three months."
+          </p>
+          <p class="testimonial-author">
+            — Marcus Rodriguez, Founder at StartupHub
+          </p>
         </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Exceptional attention to detail and communication throughout the
+            entire process. Highly recommended!"
+          </p>
+          <p class="testimonial-author">— Emily Chen, Product Manager</p>
+        </div>
+      </div>
     </section>
 
     <!-- Contact Section -->
     <section class="contact" id="contact">
-        <div class="section-header">
-            <p class="section-subtitle">Let's Connect</p>
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-description">Have a project in mind? Let's collaborate and create something amazing.</p>
+      <div class="section-header">
+        <p class="section-subtitle">Let's Connect</p>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-description">
+          Have a project in mind? Let's collaborate and create something
+          amazing.
+        </p>
+      </div>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required />
         </div>
-        <form class="contact-form">
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required></textarea>
-            </div>
-            <button type="submit" class="submit-button">Send Message</button>
-        </form>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="submit-button">Send Message</button>
+      </form>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>About</h4>
-                <p>Freelance designer and developer creating exceptional digital experiences.</p>
-            </div>
-            <div class="footer-section">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#portfolio">Portfolio</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Connect</h4>
-                <div class="social-links">
-                    <a href="#" title="GitHub">G</a>
-                    <a href="#" title="LinkedIn">in</a>
-                    <a href="#" title="Twitter">X</a>
-                    <a href="#" title="Instagram">📷</a>
-                </div>
-            </div>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About</h4>
+          <p>
+            Freelance designer and developer creating exceptional digital
+            experiences.
+          </p>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Portfolio Template. All rights reserved.</p>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </div>
+        <div class="footer-section">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a href="#" title="GitHub">G</a>
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="Twitter">X</a>
+            <a href="#" title="Instagram">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Portfolio Template. All rights reserved.</p>
+      </div>
     </footer>
 
     <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Theme toggle
+      const themeToggle = document.querySelector(".theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        document.documentElement.style.filter =
+          document.documentElement.style.filter === "invert(1)"
+            ? "invert(0)"
+            : "invert(1)";
+        themeToggle.textContent =
+          themeToggle.textContent === "Light Mode" ? "Dark Mode" : "Light Mode";
+      });
+
+      // Form submission
+      document
+        .querySelector(".contact-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert("Thank you for your message! We'll get back to you soon.");
+          e.target.reset();
         });
 
-        // Theme toggle
-        const themeToggle = document.querySelector('.theme-toggle');
-        themeToggle.addEventListener('click', () => {
-            document.documentElement.style.filter = document.documentElement.style.filter === 'invert(1)' ? 'invert(0)' : 'invert(1)';
-            themeToggle.textContent = themeToggle.textContent === 'Light Mode' ? 'Dark Mode' : 'Light Mode';
+      // Scroll animations
+      const observerOptions = { threshold: 0.1 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = "slideUp 0.6s ease forwards";
+          }
         });
+      }, observerOptions);
 
-        // Form submission
-        document.querySelector('.contact-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you for your message! We\'ll get back to you soon.');
-            e.target.reset();
-        });
-
-        // Scroll animations
-        const observerOptions = { threshold: 0.1 };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = 'slideUp 0.6s ease forwards';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.service-card, .portfolio-item, .testimonial-card').forEach(el => {
-            observer.observe(el);
+      document
+        .querySelectorAll(".service-card, .portfolio-item, .testimonial-card")
+        .forEach((el) => {
+          observer.observe(el);
         });
     </script>
-</body>
+  </body>
 </html>
